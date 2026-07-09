@@ -1,0 +1,211 @@
+.ticket-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(31, 42, 36, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 100;
+}
+
+.ticket-overlay__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  max-height: 90vh;
+}
+
+.ticket {
+  position: relative;
+  filter: drop-shadow(0 12px 28px rgba(31, 42, 36, 0.35));
+}
+
+.ticket__paper {
+  width: 320px;
+  max-height: 62vh;
+  overflow-y: auto;
+  background: var(--color-surface);
+  padding: 28px 24px 22px;
+  position: relative;
+  font-family: var(--font-mono);
+  color: var(--color-ink);
+}
+
+/* Borde inferior perforado: simula el corte del rollo de papel */
+.ticket__paper::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -11px;
+  height: 22px;
+  background:
+    linear-gradient(-45deg, var(--color-surface) 11px, transparent 0) 0 0,
+    linear-gradient(45deg, var(--color-surface) 11px, transparent 0) 0 0;
+  background-size: 22px 22px;
+  background-repeat: repeat-x;
+}
+
+.ticket__header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.ticket__tienda {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.ticket__subtitulo {
+  margin: 4px 0 0;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-soft);
+}
+
+.ticket__meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+
+.ticket__meta div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ticket__meta span {
+  color: var(--color-ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 9.5px;
+}
+
+.ticket__divisor {
+  border-top: 1px dashed var(--color-border);
+  margin: 12px 0;
+}
+
+.ticket__tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.ticket__tabla th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding-bottom: 6px;
+}
+
+.ticket__tabla th:last-child,
+.ticket__tabla td:last-child {
+  text-align: right;
+}
+
+.ticket__tabla th:nth-child(2),
+.ticket__tabla td:nth-child(2) {
+  text-align: center;
+}
+
+.ticket__tabla td {
+  padding: 4px 0;
+  vertical-align: top;
+}
+
+.ticket__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.ticket__total strong {
+  font-size: 20px;
+}
+
+.ticket__pago {
+  margin: 0 0 16px;
+  font-size: 11px;
+  color: var(--color-ink-soft);
+  text-transform: capitalize;
+}
+
+.ticket__gracias {
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-primary-dark);
+  margin: 0;
+}
+
+.ticket-overlay__acciones {
+  display: flex;
+  gap: 10px;
+}
+
+.ticket-overlay__btn {
+  border: none;
+  border-radius: 8px;
+  padding: 11px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font-body);
+}
+
+.ticket-overlay__btn--secundario {
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.ticket-overlay__btn--primario {
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+
+/* ---------------------------------------
+   Impresión: solo el ticket es visible
+--------------------------------------- */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .ticket-overlay {
+    position: static;
+    background: none;
+    padding: 0;
+  }
+
+  .ticket,
+  .ticket__paper,
+  .ticket__paper * {
+    visibility: visible;
+  }
+
+  .ticket__paper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    box-shadow: none;
+  }
+
+  .ticket-overlay__acciones {
+    display: none;
+  }
+}

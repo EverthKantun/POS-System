@@ -1,0 +1,122 @@
+.reporte {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  max-width: 760px;
+}
+
+.reporte__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.reporte__header h2 {
+  font-size: 19px;
+}
+
+.reporte__fecha {
+  margin: 4px 0 0;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--color-ink-soft);
+}
+
+.reporte__refrescar {
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  color: var(--color-ink);
+}
+
+.reporte__refrescar:hover {
+  border-color: var(--color-primary);
+}
+
+.reporte__estado {
+  color: var(--color-ink-soft);
+  font-size: 14px;
+  text-align: center;
+  padding: 20px 0;
+}
+
+.reporte__estado--error {
+  color: var(--color-danger);
+}
+
+.reporte__resumen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.reporte__tarjeta {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.reporte__tarjeta span {
+  font-size: 12px;
+  color: var(--color-ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.reporte__tarjeta strong {
+  font-family: var(--font-mono);
+  font-size: 26px;
+}
+
+.reporte__tarjeta--acento {
+  border-color: var(--color-primary);
+  background: rgba(31, 111, 84, 0.06);
+}
+
+.reporte__tarjeta--acento strong {
+  color: var(--color-primary-dark);
+}
+
+.reporte__tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.reporte__tabla th {
+  text-align: left;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-soft);
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.reporte__tabla td {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+}
+
+.reporte__metodo {
+  text-transform: capitalize;
+}
+
+.reporte__monto {
+  font-weight: 600;
+}
+
+.reporte__tabla th:last-child,
+.reporte__tabla td:last-child {
+  text-align: right;
+}

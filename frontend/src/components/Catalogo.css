@@ -1,0 +1,145 @@
+.catalogo {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.catalogo__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.catalogo__header h2 {
+  font-size: 18px;
+}
+
+.catalogo__buscador {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  min-width: 260px;
+  color: var(--color-ink-soft);
+}
+
+.catalogo__buscador input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 14px;
+  color: var(--color-ink);
+  width: 100%;
+}
+
+.catalogo__estado {
+  color: var(--color-ink-soft);
+  font-size: 14px;
+  padding: 24px 0;
+  text-align: center;
+}
+
+.catalogo__estado--error {
+  color: var(--color-danger);
+}
+
+.catalogo__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.producto-card {
+  text-align: left;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  border-radius: 8px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.15s ease, transform 0.1s ease;
+}
+
+.producto-card:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  transform: translateY(-1px);
+}
+
+.producto-card:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.producto-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.producto-card__categoria {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-soft);
+}
+
+.producto-card__stock-bajo {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--color-accent);
+  background: rgba(224, 164, 88, 0.15);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.producto-card__agotado {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--color-danger);
+  background: rgba(194, 73, 73, 0.12);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.producto-card__nombre {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  min-height: 36px;
+}
+
+.producto-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.producto-card__precio {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--color-primary-dark);
+}
+
+.producto-card__agregar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 1;
+}
